@@ -40,7 +40,7 @@ function loadPosts(inputPath: string): string[] {
     if (typeof post !== "string" || !POST_URL_PATTERN.test(post)) {
       fail(`invalid X post URL: ${JSON.stringify(post)}`);
     }
-    if (seen.has(post)) fail(`duplicate X post URL: ${post}`);
+    if (seen.has(post)) fail(`duplicate X post URL (each post must be different): ${post}`);
     seen.add(post);
   }
   return posts as string[];
